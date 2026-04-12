@@ -1,0 +1,19 @@
+# Environment Variables (NEVER UPLOAD THESE)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Node/React
+node_modules/
+dist/
+npm-debug.log*
+
+# Python/FastAPI
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS Files
+.DS_Store

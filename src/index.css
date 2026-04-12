@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 35% 97%;
+    --foreground: 222 47% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 9%;
+    --primary: 187 85% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 92%;
+    --secondary-foreground: 222 47% 16%;
+    --muted: 214 28% 91%;
+    --muted-foreground: 215 16% 38%;
+    --accent: 199 70% 92%;
+    --accent-foreground: 199 89% 20%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 22% 86%;
+    --input: 214 22% 86%;
+    --ring: 187 85% 34%;
+    --radius: 0.875rem;
+    --success: 152 69% 38%;
+    --warning: 38 92% 48%;
+    --chart-1: 187 85% 40%;
+    --chart-2: 152 69% 40%;
+    --chart-3: 262 83% 56%;
+    --chart-4: 38 92% 48%;
+    --chart-5: 346 77% 48%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 172 66% 46%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 11%;
+    --muted-foreground: 215 20% 62%;
+    --accent: 217 33% 14%;
+    --accent-foreground: 172 66% 72%;
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 172 66% 46%;
+    --success: 152 60% 42%;
+    --warning: 38 92% 54%;
+    --chart-1: 172 66% 50%;
+    --chart-2: 152 60% 48%;
+    --chart-3: 262 83% 62%;
+    --chart-4: 38 92% 56%;
+    --chart-5: 346 77% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image:
+      radial-gradient(ellipse 100% 70% at 50% -25%, hsl(var(--primary) / 0.18), transparent 55%),
+      radial-gradient(ellipse 55% 45% at 100% 0%, hsl(262 83% 58% / 0.12), transparent 45%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, hsl(172 66% 46% / 0.08), transparent 50%);
+  }
+
+  body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath fill='none' stroke='%2394a3b8' stroke-opacity='0.11' d='M0 .5h56M0 28h56M28 0v56'/%3E%3C/svg%3E");
+    background-size: 56px 56px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 88%);
+  }
+
+  html.dark body::before {
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath fill='none' stroke='%2394a3b8' stroke-opacity='0.07' d='M0 .5h56M0 28h56M28 0v56'/%3E%3C/svg%3E");
+  }
+
+  body::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  #root {
+    @apply relative z-[1] min-h-screen;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-border/80 bg-card/90 shadow-[0_1px_0_0_hsl(var(--border)/0.5)] backdrop-blur-xl;
+    box-shadow:
+      0 0 0 1px hsl(var(--foreground) / 0.04),
+      0 28px 56px -12px hsl(222 47% 11% / 0.14);
+  }
+
+  .dark .glass-panel {
+    box-shadow:
+      0 0 0 1px hsl(0 0% 100% / 0.07),
+      0 28px 56px -12px hsl(0 0% 0% / 0.5);
+  }
+
+  .fintech-ambient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.1) 0%,
+      transparent 42%,
+      hsl(262 83% 58% / 0.08) 100%
+    );
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fintech-section-title {
+    @apply flex items-center gap-3 text-lg font-semibold tracking-tight md:text-xl;
+  }
+
+  .fintech-section-title::before {
+    content: "";
+    @apply h-8 w-1 shrink-0 rounded-full bg-gradient-to-b from-primary to-chart-3;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
